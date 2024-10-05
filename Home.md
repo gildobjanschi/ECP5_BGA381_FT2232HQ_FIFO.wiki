@@ -61,4 +61,50 @@ sudo rmmod usbserial
 ```
 This eliminates the conflict between the D2XX drivers and the FTDI sio driver.
 
+## Simulate the loopback in Verilog
+Optionally you can test the Verilog code, without the host code by using the Verilog code available for simulation of the loopback. To run the loopback simulation use sim.sh.
 
+```
+> ./sim.sh -p 8
+                  0INIT:	Clock period       40690(ps).
+               20345 CORE:	-- STATE_RESET_BEGIN
+               20345 FT_FIFO:	-- Reset.
+               20345 FT2232:	-- Reset. 
+              427245 CORE:	-- STATE_RESET_END
+              427245 FT2232:	---> Sending:   0. 
+              458315 FT_FIFO:	[STATE_RD] Read:   0. 
+              474981 FT2232:	---> Sending:   1. 
+              491647 FT_FIFO:	[STATE_WR] Wrote:   0. 
+              508313 FT2232:	<--- Received:   0. 
+              524979 FT_FIFO:	[STATE_RD] Read:   1. 
+              541645 FT2232:	---> Sending:   2. 
+              558311 FT_FIFO:	[STATE_WR] Wrote:   1. 
+              574977 FT2232:	<--- Received:   1. 
+              591643 FT_FIFO:	[STATE_RD] Read:   2. 
+              608309 FT2232:	---> Sending:   3. 
+              624975 FT_FIFO:	[STATE_WR] Wrote:   2. 
+              641641 FT2232:	<--- Received:   2. 
+              658307 FT_FIFO:	[STATE_RD] Read:   3. 
+              674973 FT2232:	---> Sending:   4. 
+              691639 FT_FIFO:	[STATE_WR] Wrote:   3. 
+              708305 FT2232:	<--- Received:   3. 
+              724971 FT_FIFO:	[STATE_RD] Read:   4. 
+              741637 FT2232:	---> Sending:   5. 
+              758303 FT_FIFO:	[STATE_WR] Wrote:   4. 
+              774969 FT2232:	<--- Received:   4. 
+              791635 FT_FIFO:	[STATE_RD] Read:   5. 
+              808301 FT2232:	---> Sending:   6. 
+              824967 FT_FIFO:	[STATE_WR] Wrote:   5. 
+              841633 FT2232:	<--- Received:   5. 
+              858299 FT_FIFO:	[STATE_RD] Read:   6. 
+              874965 FT2232:	---> Sending:   7. 
+              874965 FT2232:	Done sending. 
+              891631 FT_FIFO:	[STATE_WR] Wrote:   6. 
+              908297 FT2232:	<--- Received:   6. 
+              924963 FT_FIFO:	[STATE_RD] Read:   7. 
+              958295 FT_FIFO:	[STATE_WR] Wrote:   7. 
+              974961 FT2232:	<--- Received:   7. 
+              974961 FT2232:	==== Test successful. Received   8 bytes. 
+```
+
+That's it! The board is fully verified and basic test host and FPGA code is tested in loopback mode.
