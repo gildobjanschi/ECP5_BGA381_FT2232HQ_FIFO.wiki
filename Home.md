@@ -52,7 +52,7 @@ Finally run the app with ./run.sh.
 [sudo] password for gil: 
 Send bytes: 64000, packet bytes: 128
 Done sending 64000 bytes
-==== Test successfull ====
+==== Test successful ====
 ```
 The reason I am using a script to run the host app is the two lines before the ft2232 command line (see run.sh):
 ```
