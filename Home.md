@@ -39,3 +39,26 @@ My hardware uses a green LED to indicate that the ECP5 bitstream was successfull
 The instructions for setting up the FTDI D2XX Drivers are included in the [D2XX Driver download](https://ftdichip.com/drivers/d2xx-drivers/) for your specific platform. I followed the instructions for Linux and MacOSX and the drivers installed without any problems.
 
 Note that the driver download contains source code for sample apps. I built the samples and as I mentioned earlier I used the EEPROM/read and EEPROM/write examples to test if I can read and write the EEPROM. The reason this was useful to me is that when I used FT_Prog in Windows I changed the Vendor ID in EEPROM and after that FT_Prog no longer dicovered my FT2232 device. The simple solution was to modify the EEPROM/write example by adding a call to FT_SetVIDPID with my Vendor ID and Product ID so that FT_Open would work then and setting the EEPROM fields (including VID and PID) to whatever values my application required. After successfully writing the EEPROM I was back to the default VID and PID.
+
+## Build and run the host loopback app
+In the host_test directory type make:
+```
+> make
+cc main_loopback.c -o ft2232 -Wall -Wextra -lftd2xx -lpthread -lrt -Wl,-rpath /usr/local/lib -L/usr/local/lib
+```
+Finally run the app with ./run.sh.
+```
+> ./run.sh -c 64000 -p 128
+[sudo] password for gil: 
+Send bytes: 64000, packet bytes: 128
+Done sending 64000 bytes
+==== Test successfull ====
+```
+The reason I am using a script to run the host app is the two lines before the ft2232 command line (see run.sh):
+```
+sudo rmmod ftdi_sio
+sudo rmmod usbserial
+```
+This eliminates the conflict between the D2XX drivers and the FTDI sio driver.
+
+
