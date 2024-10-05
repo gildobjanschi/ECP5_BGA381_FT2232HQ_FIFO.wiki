@@ -61,8 +61,8 @@ sudo rmmod usbserial
 ```
 This eliminates the conflict between the D2XX drivers and the FTDI sio driver.
 
-## Simulate the loopback in Verilog
-Optionally you can test the Verilog code, without the host code by using the Verilog code available for simulation of the loopback. To run the loopback simulation use sim.sh.
+## Simulate the loopback mode in Verilog
+Optionally you can test the Verilog code, without the host code by using the Verilog code available for simulation in sim_ft22232.sv. To run the loopback simulation use sim.sh.
 
 ```
 > ./sim.sh -p 8
