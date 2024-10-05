@@ -13,11 +13,11 @@ Once all these settings are correctly set the press the EEPROM program button. Y
 ## Programming the FPGA
 The next step is to program the FPGA with the basic loopback Verilog test code. This code simply loops back each byte received from the FT2232. The Verilog code is in the /hdl_test directory. Steps to follow:
 
-1. Download the open source [oss-cad-suite 0.1.0](https://github.com/FPGAwars/tools-oss-cad-suite/releases/download/v0.1.0/tools-oss-cad-suite-linux_x86_64-0.1.0.tar.gz), unpack it into a folder say "/home/<user name>/tools-oss-cad-suite-0.1.0/".
+1. Download the open source [oss-cad-suite 0.1.0](https://github.com/FPGAwars/tools-oss-cad-suite/releases/download/v0.1.0/tools-oss-cad-suite-linux_x86_64-0.1.0.tar.gz), unpack it into a folder say "/home/gil/tools-oss-cad-suite-0.1.0/".
 2. Edit fpga.sh to update BIT_PATH and TRELLIS_DB script variables to point to the oss-cad-tools sub directories:
 ```
-BIN_PATH="/home/<user name>/tools-oss-cad-suite-0.1.0/bin"
-TRELLISD_DB="/home/<user name>/tools-oss-cad-suite-0.1.0/share/trellis/database"
+BIN_PATH="/home/gil/tools-oss-cad-suite-0.1.0/bin"
+TRELLISD_DB="/home/gil/tools-oss-cad-suite-0.1.0/share/trellis/database"
 ```
 3. Run ./fpga.sh. Depending on how permissions are set on your machine you may have to enter your root password so that the openFPGALoader can write the bit stream to the FPGA RAM. The successfull outcome looks like this:
 ```
