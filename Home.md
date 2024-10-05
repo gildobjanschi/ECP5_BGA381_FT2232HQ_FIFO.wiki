@@ -34,3 +34,8 @@ Done
 Disable configuration: DONE
 ```
 My hardware uses a green LED to indicate that the ECP5 bitstream was successfully written.
+
+## Setup the D2XX Driver
+The instructions for setting up the FTDI D2XX Drivers are included in the [D2XX Driver download](https://ftdichip.com/drivers/d2xx-drivers/) for your specific platform. I followed the instructions for Linux and MacOSX and the drivers installed without any problems.
+
+Note that the driver download contains source code for sample apps. I built the samples and as I mentioned earlier I used the EEPROM/read and EEPROM/write examples to test if I can read and write the EEPROM. The reason this was useful to me is that when I used FT_Prog in Windows I changed the Vendor ID in EEPROM and after that FT_Prog no longer dicovered my FT2232 device. The simple solution was to modify the EEPROM/write example by adding a call to FT_SetVIDPID with my Vendor ID and Product ID so that FT_Open would work then and setting the EEPROM fields (including VID and PID) to whatever values my application required. After successfully writing the EEPROM I was back to the default VID and PID.
