@@ -19,7 +19,7 @@ The next step is to program the FPGA with the basic loopback Verilog test code. 
 BIN_PATH="/home/gil/tools-oss-cad-suite-0.1.0/bin"
 TRELLISD_DB="/home/gil/tools-oss-cad-suite-0.1.0/share/trellis/database"
 ```
-3. Run ./fpga.sh. Depending on how permissions are set on your machine you may have to enter your root password so that the openFPGALoader can write the bit stream to the FPGA RAM. The successfull outcome looks like this:
+3. Run ./fpga.sh. Depending on how permissions are set on your machine you may have to enter your root password so that the openFPGALoader can write the bitstream to the FPGA RAM. The successful outcome looks like this:
 ```
 Jtag probe limited to 3MHz
 Jtag frequency : requested 6000000Hz -> real 3000000Hz
