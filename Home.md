@@ -33,7 +33,7 @@ Loading: [==================================================] 100.00%
 Done
 Disable configuration: DONE
 ```
-My hardware uses a green LED to indicate that the ECP5 bitstream was successfully written.
+The hardware uses a green LED to indicate that the ECP5 bitstream was successfully written to the FPGA SRAM.
 
 ## Setup the D2XX Driver
 The instructions for setting up the FTDI D2XX Drivers are included in the [D2XX Driver download](https://ftdichip.com/drivers/d2xx-drivers/) for your specific platform. I followed the instructions for Linux and MacOSX and the drivers installed without any problems.
