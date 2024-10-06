@@ -11,7 +11,7 @@ The first step in the bring up process is to program the EEPROM of the FT2232HQ 
 Once all these settings are correctly set the press the EEPROM program button. You can find all the details of using FT_PROG in the [FTDI User Guide for FT_PROG](https://www.ftdichip.com/Support/Documents/AppNotes/AN_124_User_Guide_For_FT_PROG.pdf).
 
 ## Programming the FPGA
-The next step is to program the FPGA with the basic loopback Verilog test code. This code simply loops back each byte received from the FT2232. The Verilog code is in the /hdl_test directory. Steps to follow:
+The next step is to program the FPGA with the basic loopback Verilog code. This code simply loops back each byte received from the FT2232. The Verilog code is in the /hdl_loopback directory. Steps to follow:
 
 1. Download the open source [oss-cad-suite 0.1.0](https://github.com/FPGAwars/tools-oss-cad-suite/releases/download/v0.1.0/tools-oss-cad-suite-linux_x86_64-0.1.0.tar.gz), unpack it into a folder say "/home/gil/tools-oss-cad-suite-0.1.0/".
 2. Edit fpga.sh to update BIT_PATH and TRELLIS_DB script variables to point to the oss-cad-tools sub directories:
@@ -38,10 +38,10 @@ My hardware uses a green LED to indicate that the ECP5 bitstream was successfull
 ## Setup the D2XX Driver
 The instructions for setting up the FTDI D2XX Drivers are included in the [D2XX Driver download](https://ftdichip.com/drivers/d2xx-drivers/) for your specific platform. I followed the instructions for Linux and MacOSX and the drivers installed without any problems.
 
-Note that the driver download contains source code for sample apps. I built the samples and as I mentioned earlier I used the EEPROM/read and EEPROM/write examples to test if I can read and write the EEPROM. The reason this was useful to me is that when I used FT_Prog in Windows I changed the Vendor ID in EEPROM and after that FT_Prog no longer dicovered my FT2232 device. The simple solution was to modify the EEPROM/write example by adding a call to FT_SetVIDPID with my Vendor ID and Product ID so that FT_Open would work then and setting the EEPROM fields (including VID and PID) to whatever values my application required. After successfully writing the EEPROM I was back to the default VID and PID.
+Note that the driver download contains source code for sample apps. I built the samples and as I mentioned earlier I used the EEPROM/read and EEPROM/write examples to test if I can read and write the EEPROM. The reason this was useful to me is that when I used FT_Prog in Windows I changed the Vendor ID in EEPROM and after that FT_Prog no longer discovered my FT2232 device (which is expected). The simple solution was to modify the EEPROM/write example by adding a call to FT_SetVIDPID with my Vendor ID and Product ID so that FT_Open would work then and setting the EEPROM fields (including VID and PID) to whatever values my application required. After successfully writing the EEPROM I got back to the default VID and PID.
 
 ## Build and run the host loopback app
-In the host_test directory type make:
+In the host_loopback directory type make:
 ```
 > make
 cc main_loopback.c -o ft2232 -Wall -Wextra -lftd2xx -lpthread -lrt -Wl,-rpath /usr/local/lib -L/usr/local/lib
@@ -62,7 +62,7 @@ sudo rmmod usbserial
 This eliminates the conflict between the D2XX drivers and the FTDI sio driver.
 
 ## Simulate the loopback mode in Verilog
-Optionally you can test the Verilog code, without the host code by using the Verilog code available for simulation in sim_ft22232.sv. To run the loopback simulation use sim.sh.
+Optionally you can test the loopback Verilog code, without the host code by using the Verilog code available for simulation in sim_ft22232.sv. To run the loopback simulation use sim.sh.
 
 ```
 > ./sim.sh -p 8
@@ -107,4 +107,6 @@ Optionally you can test the Verilog code, without the host code by using the Ver
               974961 FT2232:	==== Test successful. Received   8 bytes. 
 ```
 
-That's it! The board is fully verified and basic test host and FPGA code is tested in loopback mode.
+That's it! The hardware verified and the host and FPGA code is tested in loopback mode. 
+
+One thing I did not do yet is to write the bitstream to the EEPROM. At this time the bitstream is written to the FPGA SRAM and therefore after powering the board down I will have to write the bitstream again after powering up next time. I still make many changes to the Verilog code and therefore writing to EEPROM is not useful at this time. I will do that in a later stage of the project.
