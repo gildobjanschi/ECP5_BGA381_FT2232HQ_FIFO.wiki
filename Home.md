@@ -115,13 +115,45 @@ Writing the loopback Verilog code mentioned in the Bring-up section was useful b
 ![Block Diagram](https://github.com/gildobjanschi/ECP5_BGA381_FT2232HQ_FIFO/blob/main/block_diagram.jpg)
 
 The code host and the HDL code implement three tests:
-1. The host sends frames to the FPGA.
-2. The host sends frames to the FPGA and the FPGA sends frames back to the host each containing one byte received.
-3. The FPGA sends frames to the host.
+TEST 0: The host sends frames to the FPGA.
+TEST 1: The host sends frames to the FPGA and the FPGA sends frames back to the host each containing one byte received.
+TEST 2: The FPGA sends frames to the host.
 
-For all tests the size of the frame can be configured from 1 to 63 bytes. The number of frames can be configured from 1 to 255.
+## The Protocol
+A frame has a one byte header: two bits represent the command type and six bits represent the number of bytes following the header. The maximum size of the payload is 63 bytes. For the purpose of my app this was sufficient. For all tests the size of the frame can be configured from 1 to 63 bytes. The number of frames sent can be configured from 1 to 255.
 
+The commands sent by the host C code are as follows:
+The command **CMD_HOST_START** is sent with a payload of 3 bytes:
+1. The test to run (from 0 to 2)
+2. The size of frame payload
+3. The number of frames sent
 
+**CMD_HOST_DATA** is sent with the payload specified by a command line parameter.
+
+**CMD_HOST_STOP** has no payload and it is used by the host when it completes the test.
+
+The commands sent by the FPGA are as follows:
+**CMD_FPGA_DATA** is sent with a payload of bytes representing data originating at the FPGA. The data consists of monotonically increasing byte values (that persists across multiple CMD_FPGA_DATA commands).
+
+**CMD_FPGA_LOOPBACK** is used to loop back data received by the FPGA with a payload of one byte.
+
+Finally **CMD_FPGA_STOPPED** is always sent by the FPGA at the end of a test. This command can be sent in response to CMD_HOST_STOP (for test 0 and 1) or when the FPGA is done sending all the data it needed to sent (test 2).
+
+### Test 0 command exchange
+The host sends CMD_HOST_START [test 0, number of payload bytes per frame, number of frames].
+The host sends CMD_HOST_DATA commands with the number of payload bytes specified by CMD_HOST_START. It sends a number of such frames equal to the number of frames specified in CMD_HOST_START.
+The host sends CMD_HOST_STOP to which the FPGA responds with CMD_FPGA_STOPPED [error code]. If there is no error, the error code is 0. CMD_FPGA_STOPPED may be sent at any time by the FPGA if an error is detected during the test. For example if the FPGA receives a CMD_HOST_DATA command with a payload that does not match the one specified in the CMD_HOST_START, it will send an error code as well as the payload it received. The error codes are defined in test_definitions.svh.
+
+### Test 1 command exchange
+The host sends CMD_HOST_START [test 1, number of payload bytes per frame, number of frames].
+The host sends CMD_HOST_DATA commands with the number of payload bytes specified by CMD_HOST_START. It sends a number of such frames equal to the number of frames specified in CMD_HOST_START.
+The FPGA sends back a CMD_FPGA_DATA frame with a payload of one for each payload byte received from the host.
+The host sends CMD_HOST_STOP to which the FPGA responds with CMD_FPGA_STOPPED [error code]. Again, CMD_FPGA_STOPPED may be sent at any time by the FPGA if an error is detected during the test. 
+
+### Test 2 command exchange
+The host sends CMD_HOST_START [test 2, number of payload bytes per frame, number of frames] telling the FPGA to send the specified number of frames each with the specified number of payload bytes.
+The FPGA sends CMD_FPGA_DATA commands per the host request.
+The FPGA sends CMD_FPGA_STOPPED indicating to the host that it is done sending data.
 
 
 
