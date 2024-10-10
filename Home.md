@@ -225,5 +225,6 @@ CMD_FPGA_STOPPED with payload: 1 bytes
 ===== Test OK =====
 ```
 
+Of course you can test with more data by using up to 63 bytes of payload and up to 255 frames.
 
 To be continued...
