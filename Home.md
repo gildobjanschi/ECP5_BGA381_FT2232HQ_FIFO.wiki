@@ -163,22 +163,22 @@ First let's get the configuration out of the way. Edit fpga.sh and sim.sh to upd
 TOOLS_PATH="/home/gil/tools-oss-cad-suite-0.1.0"
 ```
 
-First you need to program the FPGA with the test code. To do that use the fpga.sh script:
+First you need to program the FPGA with the test code. To do that using the fpga.sh script:
 ```
 > ./fpga.sh
 ```
-One useful command parameter is 'f'. It configures the number of address bits for the IN and OUT asynchronous FIFOs. The default is 5 bits (32 bytes). I tested with a FIFO as small as 8 bytes.
+One useful command line parameter is 'f'. It configures the number of address bits for the IN and OUT asynchronous FIFOs. The default is 5 bits (32 bytes). I tested with a FIFO as small as 8 bytes and as large as 256 bytes.
 ```
 > ./fpga.sh -f 3
 ```
 
-To build the tests type 'make' in the host_test directory:
+To build the host app type 'make' in the host_test directory:
 ```
 > make
 c main.c -o ft2232 -Wall -Wextra -lftd2xx -lpthread -lrt -Wl,-rpath /usr/local/lib -L/usr/local/lib
 ```
 
-You are now ready to run the tests by using the run.sh script.
+You are now ready to run the tests by using the run.sh script (which invokes the app you just built).
 Run test 0:
 ```
 > ./run.sh -t 0 -p 1 -c 1
@@ -230,7 +230,7 @@ CMD_FPGA_STOPPED with payload: 1 bytes
 ===== Test OK =====
 ```
 
-Of course you can test with more data by using up to 63 bytes of payload and up to 255 frames.
+Of course you can test with more data by using up to 63 bytes of payload and up to 255 frames. One useful command line parameter during debugging was the run.sh shell script 's' option. It outputs bytes one by one with a half a second delay between bytes. 
 
 ## Simulating the Tests
 Tests run also entirely in Verilog due to the simulation code in sim_ft2232.sv.
