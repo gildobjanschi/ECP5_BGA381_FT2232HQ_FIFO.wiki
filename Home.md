@@ -112,5 +112,6 @@ One thing I did not do yet is to write the bitstream to the EEPROM. At this time
 # The Test Code
 Writing the loopback Verilog code mentioned in the Bring-up section was useful but the goal of the project is to provide Verilog code for interfacing to the FT2232 over the synchronous FIFO interface. Two asynchronous FIFOs are used by an application to send and receive data to and from the host allowing the application to operate at clock different than 60MHz which is what the FT2232 synchronous FIFO is operating at. The following diagram shows the architecture of the solution.
 
-![Block Diagram](block_diagram.png)
+![Block Diagram](block_diagram.jpg)
+
 To be continued...
