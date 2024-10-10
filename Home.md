@@ -158,6 +158,8 @@ The FPGA sends CMD_FPGA_DATA commands per the host request.
 The FPGA sends CMD_FPGA_STOPPED indicating to the host that it is done sending data.
 
 ## Running the Tests
+The Verilog code that implements the modules in the block diagram depicted above is located in the [/hdl_test directory](https://github.com/gildobjanschi/ECP5_BGA381_FT2232HQ_FIFO/tree/main/hdl_test) and the C code is in the [/host_test directory](https://github.com/gildobjanschi/ECP5_BGA381_FT2232HQ_FIFO/tree/main/host_test).
+
 First let's get the configuration out of the way. Edit fpga.sh and sim.sh to update the TOOLS_PATH shell script variable to point to the oss-cad-tools directory:
 ```
 TOOLS_PATH="/home/gil/tools-oss-cad-suite-0.1.0"
