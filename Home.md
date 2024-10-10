@@ -227,4 +227,49 @@ CMD_FPGA_STOPPED with payload: 1 bytes
 
 Of course you can test with more data by using up to 63 bytes of payload and up to 255 frames.
 
+## Simulating the Tests
+Tests run also entirely in Verilog due to the simulation code in sim_ft2232.sv.
+
+You can run the simulator by using the sim.sh shell script:
+```
+> /sim.sh -t 0 -p 1 -c 1 -f 4
+                   0 INIT:	Clock period       40690(ps).
+               20345 CORE:	-- STATE_RESET_BEGIN
+               20345 FT_FIFO:	-- Reset.
+               20345 CTRL:	-- Reset. 
+               20345 FT2232:	-- Reset. 
+              427245 CORE:	-- STATE_RESET_END
+              427245 FT2232:	---> [STATE_OUT_START_CMD]   3. 
+              474981 FT_FIFO:	---> [STATE_RD_DATA] Wr IN:   3 (IN afull: 0, full: 0). RD : 0
+              491647 FT2232:	---> [STATE_OUT_START_PAYLOAD] [Test number]           0. 
+              508313 FT_FIFO:	---> [STATE_RD_DATA] Wr IN:   0 (IN afull: 0, full: 0). RD : 0
+              524979 FT2232:	---> [STATE_OUT_START_PAYLOAD] [Packet length]  1. 
+              541645 FT_FIFO:	---> [STATE_RD_DATA] Wr IN:   1 (IN afull: 0, full: 0). RD : 0
+              558311 FT2232:	---> [STATE_OUT_START_PAYLOAD] [Packet count]   1. 
+              574977 FT_FIFO:	---> [STATE_RD_DATA] Wr IN:   1 (IN afull: 0, full: 0). RD : 0
+              591643 FT2232:	---> [STATE_OUT_DATA_CMD]  65. 
+              608309 FT_FIFO:	---> [STATE_RD_DATA] Wr IN:  65 (IN afull: 0, full: 0). RD : 0
+              624975 FT2232:	---> [STATE_OUT_DATA_PAYLOAD]   0 (remaining          0). 
+              641641 FT_FIFO:	---> [STATE_RD_DATA] Wr IN:   0 (IN afull: 0, full: 0). RD : 0
+              658307 FT2232:	---> [STATE_OUT_STOP_CMD] 128. 
+              671385 CTRL:	---> [STATE_FIFO_CMD] Rd IN: CMD_HOST_START. 
+              674973 FT_FIFO:	---> [STATE_RD_DATA] Wr IN: 128 (IN afull: 0, full: 0). RD : 0
+              752765 CTRL:	---> [STATE_FIFO_PAYLOAD for CMD_HOST_START] [Test number] Rd IN:   0. 
+              834145 CTRL:	---> [STATE_FIFO_PAYLOAD for CMD_HOST_START] [Payload bytes] Rd IN:   1. 
+              915525 CTRL:	---> [STATE_FIFO_PAYLOAD for CMD_HOST_START] [Packet count] Rd IN:   1. 
+              996905 CTRL:	---> [STATE_FIFO_CMD] Rd IN: CMD_HOST_DATA payload bytes:  1. 
+             1078285 CTRL:	---> [STATE_FIFO_PAYLOAD for CMD_HOST_DATA] Rd IN:   0. 
+             1159665 CTRL:	---> [STATE_FIFO_CMD] Rd IN: CMD_HOST_STOP. 
+             1159665 CTRL:	==== TEST OK ====. 
+             1200355 CTRL:	<--- [STATE_WR_BUFFER] Wr OUT [ 0]: 193. 
+             1241045 CTRL:	<--- [STATE_WR_BUFFER] Wr OUT [ 1]:   0. 
+             1308281 FT_FIFO:	<--- [STATE_WR_DATA] Wr FT2232: 193.
+             1324947 FT2232:	<--- [STATE_IN_CMD] CMD_FPGA_STOPPED [payload bytes:  1]. 
+             1358279 FT_FIFO:	<--- [STATE_WR_DATA] Wr FT2232:   0.
+             1374945 FT2232:	<--- [STATE_IN_PAYLOAD for CMD_FPGA_STOPPED] Error code:   0. 
+             1374945 FT2232:	==== TEST OK ====. 
+          5000000000 SIM: ---------------------- Simulation end [Timeout] ------------------------
+```
+The simulator is more verbose to help the user understand the code behavior.
+
 To be continued...
