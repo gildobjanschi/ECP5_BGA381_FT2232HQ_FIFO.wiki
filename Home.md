@@ -137,7 +137,7 @@ CMD_FPGA_DATA is sent with a payload of bytes representing data originating at t
 
 CMD_FPGA_LOOPBACK is used to loop back data received by the FPGA with a payload of one byte.
 
-Finally **CMD_FPGA_STOPPED** is always sent by the FPGA at the end of a test. This command can be sent in response to CMD_HOST_STOP (for test 0 and 1) or when the FPGA is done sending all the data it needed to sent (test 2).
+Finally CMD_FPGA_STOPPED is always sent by the FPGA at the end of a test. This command can be sent in response to CMD_HOST_STOP (for test 0 and 1) or when the FPGA is done sending all the data it needed to sent (test 2).
 
 ### Test 0 command exchange
 The host sends CMD_HOST_START [test 0, number of payload bytes per frame, number of frames].
