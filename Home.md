@@ -157,6 +157,73 @@ The host sends CMD_HOST_START [test 2, number of payload bytes per frame, number
 The FPGA sends CMD_FPGA_DATA commands per the host request.
 The FPGA sends CMD_FPGA_STOPPED indicating to the host that it is done sending data.
 
+## Running the Tests
+First you need to program the FPGA with the test code. To do that use the fpga.sh script:
+```
+> ./fpga.sh
+```
+One useful command parameter is 'f'. It configures the number of address bits for the IN and OUT asynchronous FIFOs. The default is 5 bits (32 bytes). I tested with a FIFO as small as 8 bytes.
+```
+> ./fpga.sh -f 3
+```
+
+To build the tests type 'make' in the host_test directory:
+```
+> make
+c main.c -o ft2232 -Wall -Wextra -lftd2xx -lpthread -lrt -Wl,-rpath /usr/local/lib -L/usr/local/lib
+```
+
+You are now ready to run the tests by using the run.sh script.
+Run test 0:
+```
+> ./run.sh -t 0 -p 1 -c 1
+Test number: 0, payload length: 1, packet count: 1
+Sending: 3
+Sending: 0
+Sending: 1
+Sending: 1
+Sending: 65
+Sending: 0
+Sending: 128
+CMD_FPGA_STOPPED with payload: 1 bytes
+===== Test OK =====
+```
+
+Run test 1:
+```
+> ./run.sh -t 1 -p 1 -c 2
+Test number: 1, payload length: 1, packet count: 2
+Sending: 3
+Sending: 1
+Sending: 1
+Sending: 2
+Sending: 65
+Sending: 0
+Sending: 65
+Sending: 1
+Sending: 128
+CMD_FPGA_DATA with payload: 1 bytes
+STATE_RX_STREAM_PAYLOAD: 0
+CMD_FPGA_DATA with payload: 1 bytes
+STATE_RX_STREAM_PAYLOAD: 1
+CMD_FPGA_STOPPED with payload: 1 bytes
+===== Test OK =====
+```
+
+Run test 2:
+```
+> /run.sh -t 2 -p 2 -c 1
+Test number: 2, payload length: 2, packet count: 1
+Sending: 3
+Sending: 2
+Sending: 2
+Sending: 1
+CMD_FPGA_DATA with payload: 2 bytes
+STATE_RX_STREAM_PAYLOAD: 0
+STATE_RX_STREAM_PAYLOAD: 1
+CMD_FPGA_STOPPED with payload: 1 bytes
+===== Test OK =====
+```
 
 
 To be continued...
