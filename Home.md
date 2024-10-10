@@ -110,7 +110,7 @@ That's it! The hardware verified and the host and FPGA code is tested in loopbac
 One thing I did not do yet is to write the bitstream to the EEPROM. At this time the bitstream is written to the FPGA SRAM and therefore after powering the board down I will have to write the bitstream again after powering up next time. I still make many changes to the Verilog code and therefore writing to EEPROM is not useful at this time. I will do that in a later stage of the project.
 
 # The Test Code
-Writing the loopback Verilog code mentioned in the Bring-up section was useful but the goal of the project is to provide Verilog code for interfacing to the FT2232 over the synchronous FIFO interface. Two asynchronous FIFOs are used by an application to send and receive data to and from the host allowing the application to operate at clock different than 60MHz which is what the FT2232 synchronous FIFO is operating at. The following diagram shows the architecture of the solution.
+Writing the loopback Verilog code mentioned in the Bring-up section was useful but the goal of the project is to provide Verilog code for interfacing to the FT2232 over the synchronous FIFO interface. Two asynchronous FIFOs are used by an application to send and receive data to and from the host allowing the application to operate at clock different than 60MHz which is what the FT2232 synchronous FIFO is operating at. The following diagram shows the software architecture with its most important blocks.
 
 ![Block Diagram](https://github.com/gildobjanschi/ECP5_BGA381_FT2232HQ_FIFO/blob/main/block_diagram.jpg)
 
