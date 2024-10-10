@@ -133,6 +133,7 @@ CMD_HOST_DATA is sent with the payload specified by a command line parameter.
 CMD_HOST_STOP has no payload and it is used by the host when it completes the test.
 
 The commands sent by the FPGA are as follows:
+
 CMD_FPGA_DATA is sent with a payload of bytes representing data originating at the FPGA. The data consists of monotonically increasing byte values (that persists across multiple CMD_FPGA_DATA commands).
 
 CMD_FPGA_LOOPBACK is used to loop back data received by the FPGA with a payload of one byte.
