@@ -14,7 +14,7 @@ Once all these settings are correctly set, press the EEPROM program button. You 
 The next step is to program the FPGA with the basic loopback Verilog code. This code simply loops back each byte received from the FT2232 in the most basic way. The Verilog code is in the /hdl_loopback directory. Here are the steps to follow:
 
 1. Download the open source [oss-cad-suite 0.1.0](https://github.com/FPGAwars/tools-oss-cad-suite/releases/download/v0.1.0/tools-oss-cad-suite-linux_x86_64-0.1.0.tar.gz), unpack it into a folder say "/home/gil/tools-oss-cad-suite-0.1.0/".
-2. Edit fpga.sh to update the TOOLS_PATH script variable to point to the oss-cad-tools directory:
+2. Edit fpga.sh to update the TOOLS_PATH shell script variable to point to the oss-cad-tools directory:
 ```
 TOOLS_PATH="/home/gil/tools-oss-cad-suite-0.1.0"
 ```
@@ -158,6 +158,11 @@ The FPGA sends CMD_FPGA_DATA commands per the host request.
 The FPGA sends CMD_FPGA_STOPPED indicating to the host that it is done sending data.
 
 ## Running the Tests
+First let's get the configuration out of the way. Edit fpga.sh and sim.sh to update the TOOLS_PATH shell script variable to point to the oss-cad-tools directory:
+```
+TOOLS_PATH="/home/gil/tools-oss-cad-suite-0.1.0"
+```
+
 First you need to program the FPGA with the test code. To do that use the fpga.sh script:
 ```
 > ./fpga.sh
