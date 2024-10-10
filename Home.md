@@ -279,7 +279,8 @@ You can run the simulator by using the sim.sh shell script:
 ```
 The simulator is more verbose to help the user understand the code behavior.
 
-# How to setup KiCAD
+# Hardware
+## How to setup KiCAD
 Checkout the project and open it. In the Configure Paths dialog add: Name: ECP5_BGA381_FT2232HQ_FIFO and Path: "The full path to the GitHub directory"/GitHub/ECP5_BGA381_FT2232HQ_FIFO
 
 In the Manage Symbol Libraries click the Project Specific Libraries and add: Name: ECP5_BGA381_FT2232HQ_FIFO and Library Path: ${ECP5_BGA381_FT2232HQ_FIFO}/symbols/Symbols.kicad_sym
