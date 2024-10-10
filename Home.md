@@ -114,4 +114,15 @@ Writing the loopback Verilog code mentioned in the Bring-up section was useful b
 
 ![Block Diagram](https://github.com/gildobjanschi/ECP5_BGA381_FT2232HQ_FIFO/blob/main/block_diagram.jpg)
 
+The code host and the HDL code implement three tests:
+1. The host sends frames to the FPGA.
+2. The host sends frames to the FPGA and the FPGA sends frames back to the host each containing one byte received.
+3. The FPGA sends frames to the host.
+
+For all tests the size of the frame can be configured from 1 to 63 bytes. The number of frames can be configured from 1 to 255.
+
+
+
+
+
 To be continued...
