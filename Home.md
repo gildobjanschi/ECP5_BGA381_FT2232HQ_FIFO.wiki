@@ -123,7 +123,8 @@ TEST 2: The FPGA sends frames to the host.
 A frame has a one byte header: two bits represent the command type and six bits represent the number of bytes following the header. The maximum size of the payload is 63 bytes. For the purpose of my app this was sufficient. For all tests the size of the frame can be configured from 1 to 63 bytes. The number of frames sent can be configured from 1 to 255.
 
 The commands sent by the host C code are as follows:
-The command CMD_HOST_START is sent with a payload of 3 bytes:
+
+CMD_HOST_START is sent with a payload of 3 bytes:
 1. The test to run (from 0 to 2)
 2. The size of frame payload
 3. The number of frames sent
