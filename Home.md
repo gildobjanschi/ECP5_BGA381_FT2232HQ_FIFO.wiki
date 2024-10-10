@@ -1,4 +1,4 @@
-Welcome to the ECP5_BGA381_FT2232HQ_FIFO wiki!
+Welcome to the ECP5/FT2232HQ wiki!
 
 # HW Bring-up and Basic Verification
 ## EEPROM Setup
