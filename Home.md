@@ -123,19 +123,19 @@ TEST 2: The FPGA sends frames to the host.
 A frame has a one byte header: two bits represent the command type and six bits represent the number of bytes following the header. The maximum size of the payload is 63 bytes. For the purpose of my app this was sufficient. For all tests the size of the frame can be configured from 1 to 63 bytes. The number of frames sent can be configured from 1 to 255.
 
 The commands sent by the host C code are as follows:
-The command **CMD_HOST_START** is sent with a payload of 3 bytes:
+The command CMD_HOST_START is sent with a payload of 3 bytes:
 1. The test to run (from 0 to 2)
 2. The size of frame payload
 3. The number of frames sent
 
-**CMD_HOST_DATA** is sent with the payload specified by a command line parameter.
+CMD_HOST_DATA is sent with the payload specified by a command line parameter.
 
-**CMD_HOST_STOP** has no payload and it is used by the host when it completes the test.
+CMD_HOST_STOP has no payload and it is used by the host when it completes the test.
 
 The commands sent by the FPGA are as follows:
-**CMD_FPGA_DATA** is sent with a payload of bytes representing data originating at the FPGA. The data consists of monotonically increasing byte values (that persists across multiple CMD_FPGA_DATA commands).
+CMD_FPGA_DATA is sent with a payload of bytes representing data originating at the FPGA. The data consists of monotonically increasing byte values (that persists across multiple CMD_FPGA_DATA commands).
 
-**CMD_FPGA_LOOPBACK** is used to loop back data received by the FPGA with a payload of one byte.
+CMD_FPGA_LOOPBACK is used to loop back data received by the FPGA with a payload of one byte.
 
 Finally **CMD_FPGA_STOPPED** is always sent by the FPGA at the end of a test. This command can be sent in response to CMD_HOST_STOP (for test 0 and 1) or when the FPGA is done sending all the data it needed to sent (test 2).
 
