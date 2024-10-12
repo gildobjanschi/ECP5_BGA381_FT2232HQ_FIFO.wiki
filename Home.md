@@ -105,6 +105,34 @@ Optionally you can test the loopback Verilog code, without the host code by usin
               974961 FT2232:	==== Test successful. Received   8 bytes. 
 ```
 
+## Performance
+The performance depends to a great extent to the size of the packet being sent. I ran the host app with different packet sizes and you can see the results below. "No loopback" means that I modified the FPGA code to just read the data out of the FT2232 and throw it away (the fastest FPGA can run) i.e. no loopback. "With loopback" means FPGA loopback is enabled.
+
+./run.sh -p 16384 -c 1000
+No loopback: 16200000 bytes sent, 0 bytes received in 575 ms. Tx: 28173 KBps, Rx: 0 KBps
+With loopback: 16384000 bytes sent, 16384000 bytes received in 1674 ms. Tx: 9787 KBps, Rx: 9787 KBps
+
+./run.sh -p 8192 -c 1000
+No loopback: 8192000 bytes sent, 0 bytes received in 344 ms. Tx: 23813 KBps, Rx: 0 KBps
+With loopback: 8192000 bytes sent, 8192000 bytes received in 893 ms. Tx: 9173 KBps, Rx: 9173 KBps
+
+./run.sh -p 4096 -c 1000
+No loopback: 4096000 bytes sent, 0 bytes received in 239 ms. Tx: 17138 KBps, Rx: 0 KBps
+With loopback: 4096000 bytes sent, 4096000 bytes received in 485 ms. Tx: 8445 KBps, Rx: 8445 KBps
+
+./run.sh -p 2048 -c 1000
+No loopback: 2048000 bytes sent, 0 bytes received in 186 ms. Tx: 11010 KBps, Rx: 0 KBps
+With loopback: 2048000 bytes sent, 2048000 bytes received in 283 ms. Tx: 7236 KBps, Rx: 7236 KBps
+
+./run.sh -p 1024 -c 1000
+No loopback: 1024000 bytes sent, 0 bytes received in 159 ms. Tx: 6440 KBps, Rx: 0 KBps
+With loopback: 1024000 bytes sent, 1024000 bytes received in 185 ms. Tx: 5535 KBps, Rx: 5535 KBps
+
+./run.sh -p 512 -c 1000
+No loopback: 512000 bytes sent, 0 bytes received in 156 ms. Tx: 3282 KBps, Rx: 0 KBps
+With loopback: 512000 bytes sent, 512000 bytes received in 158 ms. Tx: 3240 KBps, Rx: 3240 KBps
+
+## Conclusion
 That's it! The hardware verified and the host and FPGA code is tested in loopback mode. 
 
 One thing I did not do yet is to write the bitstream to the EEPROM. At this time the bitstream is written to the FPGA SRAM and therefore after powering the board down I will have to write the bitstream again after powering up next time. I still make many changes to the Verilog code and therefore writing to EEPROM is not useful at this time. I will do that in a later stage of the project.
