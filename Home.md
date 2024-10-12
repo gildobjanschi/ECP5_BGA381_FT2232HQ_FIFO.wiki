@@ -240,7 +240,7 @@ Of course you can test with more data by using up to 63 bytes of payload and up 
 ./run.sh -t 0 -p 63 -c 255
 Start sending.
 ===== Test OK =====
-16325 bytes sent, 2 bytes received in 39 ms. Tx: 3348 Kbps, Rx: 0 Kbps
+16325 bytes sent, 2 bytes received in 39 ms. Tx: 418 KBps, Rx: 0 KBps
 ```
 
 To evaluate the speed of the transfer from the FPGA to the host run test 2 without the verbose flag:
@@ -248,10 +248,10 @@ To evaluate the speed of the transfer from the FPGA to the host run test 2 witho
 ./run.sh -t 2 -p 63 -c 255
 Start sending.
 ===== Test OK =====
-4 bytes sent, 16322 bytes received in 3 ms. Tx: 10 Kbps, Rx: 43525 Kbps
+4 bytes sent, 16322 bytes received in 3 ms. Tx: 1 KBps, Rx: 5440 KBps
 ```
 
-As you can tell the host send speed is only about 3 MBbps where as the receive speed is 45MBps. Something is not right with the send to FPGA direction. I'm actively working on this issue.
+As you can tell the host send speed is only about 418 KBps where as the receive speed is 5440 KBps. Something is not right with the send to FPGA direction. I'm actively working on this issue.
 
 One useful command line parameter during debugging was the run.sh shell script 's' option. It outputs bytes one by one with a half a second delay between bytes.
 
