@@ -235,7 +235,7 @@ CMD_FPGA_STOPPED with payload: 1 bytes
 4 bytes sent, 5 bytes received in 2 ms
 ```
 
-Of course you can test with more data by using up to 63 bytes of payload and up to 255 frames. To evaluate of the speed of the transfer from the host to the FPGA run test 0 without the verbose flag:
+Of course you can test with more data by using up to 63 bytes of payload and up to 255 frames. To evaluate the speed of the transfer from the host to the FPGA, run test 0 without the verbose flag:
 ```
 ./run.sh -t 0 -p 63 -c 255
 Start sending.
@@ -243,7 +243,7 @@ Start sending.
 16325 bytes sent, 2 bytes received in 39 ms. Tx: 418 KBps, Rx: 0 KBps
 ```
 
-To evaluate the speed of the transfer from the FPGA to the host run test 2 without the verbose flag:
+To evaluate the speed of the transfer from the FPGA to the host, run test 2 without the verbose flag:
 ```
 ./run.sh -t 2 -p 63 -c 255
 Start sending.
