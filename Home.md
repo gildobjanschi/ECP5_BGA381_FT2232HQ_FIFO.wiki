@@ -107,7 +107,7 @@ Optionally you can test the loopback Verilog code, without the host code by usin
 
 ## Performance
 The performance depends to a great extent to the size of the packet being sent. I ran the host app with different packet sizes and you can see the results below. "No loopback" means that I modified the FPGA code to just read the data out of the FT2232 and throw it away (the fastest FPGA can run) i.e. no loopback. "With loopback" means FPGA loopback is enabled.
-
+```
 ./run.sh -p 16384 -c 1000
 No loopback: 16200000 bytes sent, 0 bytes received in 575 ms. Tx: 28173 KBps, Rx: 0 KBps
 With loopback: 16384000 bytes sent, 16384000 bytes received in 1674 ms. Tx: 9787 KBps, Rx: 9787 KBps
@@ -131,6 +131,7 @@ With loopback: 1024000 bytes sent, 1024000 bytes received in 185 ms. Tx: 5535 KB
 ./run.sh -p 512 -c 1000
 No loopback: 512000 bytes sent, 0 bytes received in 156 ms. Tx: 3282 KBps, Rx: 0 KBps
 With loopback: 512000 bytes sent, 512000 bytes received in 158 ms. Tx: 3240 KBps, Rx: 3240 KBps
+```
 
 ## Conclusion
 That's it! The hardware verified and the host and FPGA code is tested in loopback mode. 
