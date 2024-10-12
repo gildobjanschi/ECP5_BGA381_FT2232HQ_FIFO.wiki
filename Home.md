@@ -183,7 +183,7 @@ c main.c -o ft2232 -Wall -Wextra -lftd2xx -lpthread -lrt -Wl,-rpath /usr/local/l
 You are now ready to run the tests by using the run.sh script (which invokes the app you just built).
 Run test 0:
 ```
-> ./run.sh -t 0 -p 1 -c 1
+> ./run.sh -t 0 -p 1 -c 1 -v
 Test number: 0, payload length: 1, packet count: 1
 Sending: 3
 Sending: 0
@@ -194,11 +194,12 @@ Sending: 0
 Sending: 128
 CMD_FPGA_STOPPED with payload: 1 bytes
 ===== Test OK =====
+7 bytes sent, 2 bytes received in 3 ms
 ```
 
 Run test 1:
 ```
-> ./run.sh -t 1 -p 1 -c 2
+> ./run.sh -t 1 -p 1 -c 2 -v
 Test number: 1, payload length: 1, packet count: 2
 Sending: 3
 Sending: 1
@@ -215,11 +216,12 @@ CMD_FPGA_DATA with payload: 1 bytes
 STATE_RX_STREAM_PAYLOAD: 1
 CMD_FPGA_STOPPED with payload: 1 bytes
 ===== Test OK =====
+9 bytes sent, 6 bytes received in 3 ms
 ```
 
 Run test 2:
 ```
-> /run.sh -t 2 -p 2 -c 1
+> /run.sh -t 2 -p 2 -c 1 -v
 Test number: 2, payload length: 2, packet count: 1
 Sending: 3
 Sending: 2
@@ -230,9 +232,28 @@ STATE_RX_STREAM_PAYLOAD: 0
 STATE_RX_STREAM_PAYLOAD: 1
 CMD_FPGA_STOPPED with payload: 1 bytes
 ===== Test OK =====
+4 bytes sent, 5 bytes received in 2 ms
 ```
 
-Of course you can test with more data by using up to 63 bytes of payload and up to 255 frames. One useful command line parameter during debugging was the run.sh shell script 's' option. It outputs bytes one by one with a half a second delay between bytes. 
+Of course you can test with more data by using up to 63 bytes of payload and up to 255 frames. To evaluate of the speed of the transfer from the host to the FPGA run test 0 without the verbose flag:
+```
+./run.sh -t 0 -p 63 -c 255
+Start sending.
+===== Test OK =====
+16325 bytes sent, 2 bytes received in 39 ms. Tx: 3348 Kbps, Rx: 0 Kbps
+```
+
+To evaluate the speed of the transfer from the FPGA to the host run test 2 without the verbose flag:
+```
+./run.sh -t 2 -p 63 -c 255
+Start sending.
+===== Test OK =====
+4 bytes sent, 16322 bytes received in 3 ms. Tx: 10 Kbps, Rx: 43525 Kbps
+```
+
+As you can tell the host send speed is only about 3 MBbps where as the receive speed is 45MBps. Something is not right with the send to FPGA direction. I'm actively working on this issue.
+
+One useful command line parameter during debugging was the run.sh shell script 's' option. It outputs bytes one by one with a half a second delay between bytes.
 
 ## Simulating the Tests
 Tests run also entirely in Verilog due to the simulation code in sim_ft2232.sv.
