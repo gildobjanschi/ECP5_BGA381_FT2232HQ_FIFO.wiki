@@ -2,13 +2,13 @@ Welcome to the ECP5/FT2232HQ wiki!
 
 # HW Bring-up and Basic Verification
 ## EEPROM Setup
-The first step in the bring up process is to program the EEPROM of the FT2232HQ to enable synchronous FIFO operation on startup. This can be done by using the FTDI provided utilities: FT_PROG or MProg. I used FT_PROG, the older of the two. Note that you will need a Windows machine to run FT_PROG as it is the only platform supported for FT_Prog (and the newer MProg alternative). I did my bring-up on Linux and I was able to modify the EEPROM/write example in the D2XX Driver download archive and successfully program the EEPROM. The essential settings to set in FT_PROG are as follows:
+The first step in the bring up process is to program the EEPROM of the FT2232HQ to enable synchronous FIFO operation on startup. This can be done by using the FTDI provided utilities: FT_PROG or MProg. I used FT_PROG, the older of the two. Note that you will need a Windows machine to run FT_PROG as it is the only platform supported for FT_Prog (and the newer MProg alternative). The essential settings to set in FT_PROG are as follows:
 
-1. Enable the Bus power operation with current up to the maximum of 500mA.
+1. Enable 'Bus power' operation with current up to 500mA.
 2. Set Port A and Port B in '245 FIFO' mode.
 3. Set the Driver for Port A and Port B to D2XX.
 
-Once all these settings are correctly set, press the EEPROM program button. You can find all the details of using FT_PROG in the [FTDI User Guide for FT_PROG](https://www.ftdichip.com/Support/Documents/AppNotes/AN_124_User_Guide_For_FT_PROG.pdf).
+Once all these settings are selected, press the EEPROM program button. You can find all the details of using FT_PROG in the [FTDI User Guide for FT_PROG](https://www.ftdichip.com/Support/Documents/AppNotes/AN_124_User_Guide_For_FT_PROG.pdf).
 
 ## Programming the FPGA
 The next step is to program the FPGA with the basic loopback Verilog code. This code simply loops back each byte received from the FT2232 in the most basic way. The Verilog code is in the /hdl_loopback directory. Here are the steps to follow:
@@ -37,7 +37,7 @@ The hardware uses a green LED to indicate that the ECP5 bitstream was successful
 ## Setup the D2XX Driver
 The instructions for setting up the FTDI D2XX Drivers are included in the [D2XX Driver download](https://ftdichip.com/drivers/d2xx-drivers/) for your specific platform. I followed the instructions for Linux and MacOSX and the drivers installed without any problems.
 
-Note that the driver download contains source code for sample apps. I built the samples and as I mentioned earlier I used the EEPROM/read and EEPROM/write examples to test if I can read and write the EEPROM. The reason this was useful to me is that when I used FT_Prog in Windows I changed the Vendor ID in EEPROM and after that FT_Prog no longer discovered my FT2232 device (which is expected). The simple solution was to modify the EEPROM/write example by adding a call to FT_SetVIDPID with my new Vendor ID and Product ID so that FT_Open would work, then and setting the EEPROM fields (including VID and PID) to whatever values my application required. After successfully writing the EEPROM I got back to the default VID and PID.
+Note that the driver download contains source code for sample apps. I built the samples and I used the EEPROM/read and EEPROM/write examples to test if I can read and write the EEPROM. The reason this was useful to me is that when I used FT_Prog in Windows I changed the Vendor ID in EEPROM and after that FT_Prog no longer discovered my FT2232 device (which is expected). The simple solution was to modify the EEPROM/write example by adding a call to FT_SetVIDPID with my new Vendor ID and Product ID so that FT_Open would work, then and setting the EEPROM fields (including VID and PID) to whatever values my application required. After successfully writing the EEPROM I got back to the default VID and PID.
 
 ## Build and run the host loopback app
 In the host_loopback directory type make:
@@ -49,13 +49,18 @@ Finally run the app with ./run.sh.
 ```
 > ./run.sh -c 64000 -p 128
 Send bytes: 64000, packet bytes: 128
-Done sending 64000 bytes
+Done sending 64000 packets
+8192000 bytes sent, 8192000 bytes received in 8713 ms. Tx: 940 KBps, Rx: 940 KBps
 ==== Test successful ====
 ```
 The reason I am using a script to run the host app is the two lines before the ft2232 command line (see run.sh):
 ```
-sudo rmmod ftdi_sio
-sudo rmmod usbserial
+if lsmod | grep -wq "ftdi_sio"; then
+    sudo rmmod ftdi_sio
+fi
+if lsmod | grep -wq "usbserial"; then
+    sudo rmmod usbserial
+fi
 ```
 This eliminates the conflict between the D2XX drivers and the FTDI sio driver.
 
@@ -139,24 +144,24 @@ That's it! The hardware verified and the host and FPGA code is tested in loopbac
 One thing I did not do yet is to write the bitstream to the EEPROM. At this time the bitstream is written to the FPGA SRAM and therefore after powering the board down I will have to write the bitstream again after powering up next time. I still make many changes to the Verilog code and therefore writing to EEPROM is not useful at this time. I will do that in a later stage of the project.
 
 # The Test Code
-Writing the loopback Verilog code mentioned in the Bring-up section was useful but the goal of the project is to provide Verilog code for interfacing to the FT2232 over the synchronous FIFO interface. Two asynchronous FIFOs are used by an application to send and receive data to and from the host allowing the application to operate at clock different than 60MHz which is what the FT2232 synchronous FIFO is operating at. The following diagram shows the software architecture with its most important blocks.
+Writing the loopback Verilog code mentioned in the Bring-up section was useful but the goal of the project is to provide Verilog code for interfacing to the FT2232 over the synchronous FIFO interface. Two asynchronous FIFOs are used by an application to send and receive data to and from the host allowing the application to operate at a clock frequency different than 60MHz (which is what the FT2232 synchronous FIFO is operating at). The following diagram shows the software architecture with its most important blocks.
 
 ![Block Diagram](https://github.com/gildobjanschi/ECP5_BGA381_FT2232HQ_FIFO/blob/main/block_diagram.jpg)
 
-The code host and the HDL code implement three tests:
+The host and the HDL code implement three tests:
 TEST 0: The host sends frames to the FPGA.
 TEST 1: The host sends frames to the FPGA and the FPGA sends frames back to the host each containing one byte received.
 TEST 2: The FPGA sends frames to the host.
 
 ## The Protocol
-A frame has a one byte header: two bits represent the command type and six bits represent the number of bytes following the header. The maximum size of the payload is 63 bytes. For the purpose of my app this was sufficient. For all tests the size of the frame can be configured from 1 to 63 bytes. The number of frames sent can be configured from 1 to 255.
+A frame has a one byte header: three bits represent the command type and five bits represent the 'encoded' number of bytes following the header. If bit 4 is not set the last 4 bits represent the size of the payload. If however bit 4 is set, the last 4 bits are ignored and the next two bytes specify the length of the payload. This scheme allows optimization of small frames as well as frame payloads up to 16,383 bytes. For all tests the size of the frame can be configured from 1 to 16,383 bytes. The number of frames sent can be configured from 1 to 16,383.
 
 The commands sent by the host C code are as follows:
 
 CMD_HOST_START is sent with a payload of 3 bytes:
-1. The test to run (from 0 to 2)
-2. The size of frame payload
-3. The number of frames sent
+1. The test to run (from 0 to 2) [1 bytes]
+2. The size of frame payload [2 bytes]
+3. The number of frames sent [2 bytes]
 
 CMD_HOST_DATA is sent with the payload specified by a command line parameter.
 
@@ -166,7 +171,7 @@ The commands sent by the FPGA are as follows:
 
 CMD_FPGA_DATA is sent with a payload of bytes representing data originating at the FPGA. The data consists of monotonically increasing byte values (that persist across multiple CMD_FPGA_DATA commands).
 
-CMD_FPGA_LOOPBACK is used to loop back data received by the FPGA with a payload of one byte.
+CMD_FPGA_LOOPBACK is used to loop back data received by the FPGA with a payload of one byte. It was only used for debugging.
 
 Finally CMD_FPGA_STOPPED is always sent by the FPGA at the end of a test. This command can be sent in response to CMD_HOST_STOP (for test 0 and 1) or when the FPGA is done sending all the data it needed to sent (test 2).
 
@@ -194,7 +199,7 @@ First let's get the configuration out of the way. Edit fpga.sh and sim.sh to upd
 TOOLS_PATH="/home/gil/tools-oss-cad-suite-0.1.0"
 ```
 
-First you need to program the FPGA with the test code. To do that using the fpga.sh script:
+Next you need to program the FPGA with the test code. To do that using the fpga.sh script:
 ```
 > ./fpga.sh
 ```
@@ -213,17 +218,21 @@ You are now ready to run the tests by using the run.sh script (which invokes the
 Run test 0:
 ```
 > ./run.sh -t 0 -p 1 -c 1 -v
-Test number: 0, payload length: 1, packet count: 1
-Sending: 3
+Start test: 0, payload length: 1, packet count: 1
+Sending: 5
+Sending: 0
 Sending: 0
 Sending: 1
-Sending: 1
-Sending: 65
 Sending: 0
-Sending: 128
+Sending: 1
+Sending: 48
+Sending: 0
+Sending: 1
+Sending: 0
+Sending: 64
 CMD_FPGA_STOPPED with payload: 1 bytes
 ===== Test OK =====
-7 bytes sent, 2 bytes received in 3 ms
+11 bytes sent, 2 bytes received in 3 ms. Tx: 3 KBps, Rx: 0 KBps
 ```
 
 Run test 1:
@@ -250,37 +259,37 @@ CMD_FPGA_STOPPED with payload: 1 bytes
 
 Run test 2:
 ```
-> /run.sh -t 2 -p 2 -c 1 -v
-Test number: 2, payload length: 2, packet count: 1
-Sending: 3
+> ./run.sh -t 2 -p 2 -c 1 -v
+Start test: 2, payload length: 2, packet count: 1
+Sending: 5
 Sending: 2
+Sending: 0
 Sending: 2
+Sending: 0
 Sending: 1
-CMD_FPGA_DATA with payload: 2 bytes
+STATE_RX_STREAM_PAYLOAD_LENGTH: 2 bytes
 STATE_RX_STREAM_PAYLOAD: 0
 STATE_RX_STREAM_PAYLOAD: 1
 CMD_FPGA_STOPPED with payload: 1 bytes
 ===== Test OK =====
-4 bytes sent, 5 bytes received in 2 ms
+6 bytes sent, 7 bytes received in 1 ms. Tx: 6 KBps, Rx: 7 KBps
 ```
 
-Of course you can test with more data by using up to 63 bytes of payload and up to 255 frames. To evaluate the speed of the transfer from the host to the FPGA, run test 0 without the verbose flag:
+Of course you can test with more data by using up to 16363 bytes of payload and up to 16383 frames. To evaluate the speed of the transfer from the host to the FPGA, run test 0 without the verbose flag:
 ```
-./run.sh -t 0 -p 63 -c 255
-Start sending.
+./run.sh -t 0 -p 16383 -c 10
+Start test: 0, payload length: 16383, packet count: 10
 ===== Test OK =====
-16325 bytes sent, 2 bytes received in 39 ms. Tx: 418 KBps, Rx: 0 KBps
+163867 bytes sent, 2 bytes received in 18 ms. Tx: 9103 KBps, Rx: 0 KBps
 ```
 
 To evaluate the speed of the transfer from the FPGA to the host, run test 2 without the verbose flag:
 ```
-./run.sh -t 2 -p 63 -c 255
-Start sending.
+./run.sh -t 2 -p 16383 -c 10
+Start test: 2, payload length: 16383, packet count: 10
 ===== Test OK =====
-4 bytes sent, 16322 bytes received in 3 ms. Tx: 1 KBps, Rx: 5440 KBps
+6 bytes sent, 163862 bytes received in 19 ms. Tx: 0 KBps, Rx: 8624 KBps
 ```
-
-As you can tell the host send speed is only about 418 KBps where as the receive speed is 5440 KBps. Something is not right with the send to FPGA direction. I'm actively working on this issue.
 
 One useful command line parameter during debugging was the run.sh shell script 's' option. It outputs bytes one by one with a half a second delay between bytes.
 
