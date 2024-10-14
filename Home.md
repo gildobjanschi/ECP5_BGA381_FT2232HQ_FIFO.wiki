@@ -148,6 +148,10 @@ Writing the loopback Verilog code mentioned in the Bring-up section was useful b
 
 ![Block Diagram](https://github.com/gildobjanschi/ECP5_BGA381_FT2232HQ_FIFO/blob/main/block_diagram.jpg)
 
+## The Synchronous FIFO HDL
+The most important Verilog module is in ft2232_fifo.sv. This module interfaces on one side to the FT2232 synchronous FIFO and on the other side with two asynchronous FIFOs. At first look it looks more complicated than it needs to be but if you look closer you'll see that the code needs to switch between read and writes on the FT2232 side and it has to deal with FIFO full/empty on both sides. I wish that the FT2232 have separate in and out 8 bit buses and not one 8 bit bidirectional bus that is controlled by the OE signal. I would accept the increased cost due to more pins.
+
+## The Tests
 The host and the HDL code implement three tests:
 TEST 0: The host sends frames to the FPGA.
 TEST 1: The host sends frames to the FPGA and the FPGA sends frames back to the host each containing one byte received.
