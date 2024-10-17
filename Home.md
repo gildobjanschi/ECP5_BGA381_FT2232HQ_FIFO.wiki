@@ -342,6 +342,11 @@ You can run the simulator by using the sim.sh shell script:
 ```
 The simulator is more verbose to help the user understand the code behavior.
 
+# Audio Application
+To understand how an application can be developed based on the proposed architecture I developed the code in the hdl_audio and the matching host_audio directories. The host_audio code reads the contents of a WAV file and sends it to the FPGA by specifying an output port: I2S or a variant of SPDIF such as TOSLINK, COAX or AES3. The FPGA reads the data and redirects it to the I2S or the SPDIF module that outputs the audio samples to the I2S and SPDIF modules.
+
+There is a known issue with the implementation: the ECP5 PLL does not generate the correct frequency and hence the playback of 24 bit WAV files and the I2S MCLK does not work. 16 bit and 32 bit files play fine at any of the supported sample rates.  
+
 # Hardware
 ## How to setup KiCAD
 Checkout the project and open it. In the Configure Paths dialog add: Name: ECP5_BGA381_FT2232HQ_FIFO and Path: "The full path to the GitHub directory"/GitHub/ECP5_BGA381_FT2232HQ_FIFO
@@ -349,3 +354,4 @@ Checkout the project and open it. In the Configure Paths dialog add: Name: ECP5_
 In the Manage Symbol Libraries click the Project Specific Libraries and add: Name: ECP5_BGA381_FT2232HQ_FIFO and Library Path: ${ECP5_BGA381_FT2232HQ_FIFO}/symbols/Symbols.kicad_sym
 
 In the Manage Footprint Libraries click the Project Specific Libraries and add: Name: ECP5_BGA381_FT2232HQ_FIFO and Library Path: ${ECP5_BGA381_FT2232HQ_FIFO}/footprints/Footprints.pretty
+
